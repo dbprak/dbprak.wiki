@@ -1,17 +1,19 @@
 # Concepts #
 
-* Object-relational SQL
-** An excelent reference is the book *Advanced SQL:1999* by *Jim Melton*. you can find it in the CS library under the signature INF 530/387
-** [Tutorial on IBM DeveloperWorks](http://www.ibm.com/developerworks/data/library/techarticle/zeidenstein/0108zeidenstein.html)
-** [Part 2 of the tutorial above](http://www.ibm.com/developerworks/data/library/techarticle/zeidenstein/0109zeidenstein.html )
-** Slides of the lecture [Recent Developments for Data Models](http://wwwlgis.informatik.uni-kl.de/cms/courses/archive/datenmodelle/ss2010/ )
+## Object-relational SQL ##
 
-* Other SQL concepts
-** Recursion in DB2 with common table expressions in a [select statement](http://pic.dhe.ibm.com/infocenter/db2luw/v9r7/topic/com.ibm.db2.luw.sql.ref.doc/doc/r0000879.html )
-** [Another DB2 guide with some examples](http://publib.boulder.ibm.com/infocenter/dzichelp/v2r2/topic/com.ibm.db2z10.doc.apsg/src/tpc/db2z_createcte.htm )
-** IBM book about [Stored Procedures, Triggers, and UDFs](http://www.redbooks.ibm.com/redbooks/pdfs/sg246503.pdf ) (for WS1, only UDF part is relevant)
-** DB2 for z/OS guide on [User-Defined Functions](http://publib.boulder.ibm.com/infocenter/dzichelp/v2r2/topic/com.ibm.db2z10.doc.apsg/src/tpc/db2z_udf.htm )
-** Reference of the [CREATE FUNCTION statement](http://pic.dhe.ibm.com/infocenter/db2luw/v9r7/topic/com.ibm.db2.luw.sql.ref.doc/doc/r0003493.html )
+* An excelent reference is the book *Advanced SQL:1999* by *Jim Melton*. you can find it in the CS library under the signature INF 530/387
+* [Tutorial on IBM DeveloperWorks](http://www.ibm.com/developerworks/data/library/techarticle/zeidenstein/0108zeidenstein.html)
+* [Part 2 of the tutorial above](http://www.ibm.com/developerworks/data/library/techarticle/zeidenstein/0109zeidenstein.html )
+* Slides of the lecture [Recent Developments for Data Models](http://wwwlgis.informatik.uni-kl.de/cms/courses/archive/datenmodelle/ss2010/ )
+
+## Other SQL concepts ##
+
+* Recursion in DB2 with common table expressions in a [select statement](http://pic.dhe.ibm.com/infocenter/db2luw/v9r7/topic/com.ibm.db2.luw.sql.ref.doc/doc/r0000879.html )
+* [Another DB2 guide with some examples](http://publib.boulder.ibm.com/infocenter/dzichelp/v2r2/topic/com.ibm.db2z10.doc.apsg/src/tpc/db2z_createcte.htm )
+* IBM book about [Stored Procedures, Triggers, and UDFs](http://www.redbooks.ibm.com/redbooks/pdfs/sg246503.pdf ) (for WS1, only UDF part is relevant)
+* DB2 for z/OS guide on [User-Defined Functions](http://publib.boulder.ibm.com/infocenter/dzichelp/v2r2/topic/com.ibm.db2z10.doc.apsg/src/tpc/db2z_udf.htm )
+* Reference of the [CREATE FUNCTION statement](http://pic.dhe.ibm.com/infocenter/db2luw/v9r7/topic/com.ibm.db2.luw.sql.ref.doc/doc/r0003493.html )
 
 # Scripts for loading the database #
 
@@ -21,9 +23,9 @@ If you haven't cloned the repository, please check [Working with the git reposto
 If you are connected to Lara via SSH, you can use the following commands to create and populate the email database:
 
 ```
-  db2 connect to DBGRPxx
-  db2 -tvf ~/dbprak/ws/email/schema.sql
-  db2 -tvf ~/dbprak/ws/email/data.sql
+db2 connect to DBGRPxx
+db2 -tvf ~/dbprak/ws/email/schema.sql
+db2 -tvf ~/dbprak/ws/email/data.sql
 ```
 
 This assumed you cloned the repository in your home folder (i.e., `~`). Make sure you replace DBGRPxx with your actual database identifier.
@@ -56,9 +58,11 @@ For the email worksheet, the most reasonable option is to **not use any schema r
 
 If your query for the most common letter gives out the following error:
 
-  DB2 SQL error: SQLCODE: -1585, SQLSTATE: 54048 (SCI94737) 
+```
+DB2 SQL error: SQLCODE: -1585, SQLSTATE: 54048 (SCI94737) 
+```
 
-This is usually caused by the `LEFT()` scalar function. Just replace it with the more general SUBSTR() and it should work.
+This is usually caused by the `LEFT()` scalar function. Just replace it with the more general `SUBSTR()` and it should work.
 
 ## Exercise 1.8: Clarification on the FROM column ##
 
@@ -70,7 +74,9 @@ Recursive queries, like the ones you need in exercises 2.3 and 3, sometimes (i.e
 
 Therefore, please keep in mind what we mentioned in the kick-off meeting: Always develop your solutions locally and use PRISE for submission only! If you get into an infinite loop in your own instance, you can simply log into Lara using SSH and type the command:
 
-  db2 force application all
+```
+db2 force application all
+```
 
 This will abort all running transactions.
 
@@ -80,19 +86,31 @@ This will abort all running transactions.
 
 Some queries produce an error like this: 
 
-  SQL20033N  An expression including "user" does not include a valid scoped reference.  SQLSTATE=428DT
+```
+SQL20033N  An expression including "user" does not include a valid scoped reference.  SQLSTATE=428DT
+```
 
 Since the *user* is an internal keyword you have to prefix it with the enclosing table name or alias:
+
 * `SELECT u.user FROM use u`
 * `SELECT use.user FROM use`
 
 ## Name resolution ##
 
-**SQL0204N** <XY_T> is an undefined name name: DB2 searches the current schema and path to resolve type definitions, tables, etc. 
-Also for "SQL0401N  The data types of the operands for the operation "=" are not compatible.  SQLSTATE=42818" this is doing the trick:
+```
+SQL0204N <XY_T> is an undefined name name ...
+```
+
+or
 
 ```
-  set current schema <schema_name>
-  set path system path, <schema_name>
+SQL0401N  The data types of the operands for the operation "=" are not compatible.  SQLSTATE=42818
+```
+
+DB2 searches the current schema and path to resolve type definitions, tables, etc. These errors likely happen when you are using a schema name different than the default one. You can set the default with:
+
+```
+set current schema <schema_name>
+set path system path, <schema_name>
 ```
 
