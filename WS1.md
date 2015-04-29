@@ -38,7 +38,7 @@ In order to solve Exercise 3, the following Java libraries are required (make su
 
 # Troubleshooting #
 
-Before you proceed on looking for a solution for your problem, please check the Wiki pages on [DB2] and [JDBC]
+Before you proceed on looking for a solution for your problem, please check the Wiki pages on [DB2](DB2) and [JDBC](JDBC)
 
 ## OLAP functions ##
 
