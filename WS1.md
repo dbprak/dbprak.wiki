@@ -32,9 +32,14 @@ This assumed you cloned the repository in your home folder (i.e., `~`). Make sur
 
 # Additional Files for Exercise 3 #
 
-In order to solve Exercise 3, the following Java libraries are required (make sure to include them in the classpath when developing/testing your solution). They are available in the repository under `ws/email`.
+In order to solve Exercise 3, the following Java libraries are required (make sure to include them in the classpath when developing/testing your solution).
+
+The search program is available in the repository under `ws/email`:
 
 * dbprak.search.jar
+
+The [JDBC](JDBC) drivers are also in the repository under `libs`:
+
 * db2jcc.jar
 * db2jcc_license_cu.jar
 
