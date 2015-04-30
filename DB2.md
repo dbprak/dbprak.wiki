@@ -18,14 +18,6 @@ You may also use a general database-management GUI, such as [DBeaver](http://dbe
 
 Before looking for help elsewhere, it is always a good idea to search the Web when you encounter a DB2 or SQL error. Just type the error code on you favorit search engine (e.g., SQL20033N or SQLCODE: -1585). The Website [sqlerror.de](http://www.sqlerror.de/) is a great source for that.
 
-## Database is stuck ##
-
-If your instance is somewhat irresponsive, because of a very long-running query, too many deadlocks, or something like that, you can use the command:
-
-```
-db2 force application all
-```
-
 # Documentation #
 
 * [DB2 Information Center](https://publib.boulder.ibm.com/infocenter/db2luw/v9/topic/com.ibm.db2.udb.admin.doc/doc/r0023461.htm )
