@@ -1,5 +1,5 @@
-[DB Project](Home) / [The Git Repositories](Repository)
-# The Git Repositories
+[DB Project](Home) / [Working with the Git Repositories](Repository)
+# Working with the Git Repositories
 
 <a name="TOC"></a>
 ## Table of Contents
