@@ -30,7 +30,7 @@ The scripts for creating the ``sample`` schema ([``sample.sql``](../raw/master/w
 
 You can use the sample schemas to check the output of your solutions.
 
-If you have not yet cloned the repository, please check [Working with the git repository](Repository).
+If you have not yet cloned the repository, please check [Working with the Git repository](Repository).
 
 If you are connected to Lara via SSH, you can use the following commands to create the ``sample``, ``company`` and ``company2`` schemas:
 

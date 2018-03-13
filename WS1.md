@@ -23,7 +23,7 @@
 
 The scripts for creating the ``email`` schema ([``schema.sql``](../raw/master/ws/email/schema.sql)) and populating it with sample data ([``data.sql``](../raw/master/ws/email/data.sql)) are available in the directory [``ws/email``](../tree/master/ws/email/) of the repository. The script for deleting the schema ([``drop.sql``](../raw/master/ws/email/drop.sql)) is also available there.
 
-If you have not yet cloned the repository, please check [Working with the git repository](Repository).
+If you have not yet cloned the repository, please check [Working with the Git repository](Repository).
 
 If you are connected to Lara via SSH, you can use the following commands to create and populate the ``email`` database:
 
