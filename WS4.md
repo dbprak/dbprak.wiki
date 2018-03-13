@@ -410,8 +410,8 @@ Don't underestimate the time this library saves you in the end, although it take
   
   ```
   try {
-      ...
+    ...
   } catch (SQLException e) {
-      throw new ServletException(e);
+    throw new ServletException(e);
   }
   ```

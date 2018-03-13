@@ -53,23 +53,23 @@ This servlet implements the search logic for your bookstore by allowing the user
 
   ```
   [
-      {
-        "id": 1,
-        "title": "Inferno",
-        "author": "Dan Brown",
-        "price": 17.49,
-        "isbn": "978-0385537858",
-        "publisher": "Doubleday"
-      },
-      {
-        "id": 2,
-        "title": "Cooked: A Natural History of Transformation",
-        "author": "Michael Pollan",
-        "price": 16.25,
-        "isbn": "978-1594204210",
-        "publisher": "Penguin Press HC"
-      },
-      ...
+    {
+      "id": 1,
+      "title": "Inferno",
+      "author": "Dan Brown",
+      "price": 17.49,
+      "isbn": "978-0385537858",
+      "publisher": "Doubleday"
+    },
+    {
+      "id": 2,
+      "title": "Cooked: A Natural History of Transformation",
+      "author": "Michael Pollan",
+      "price": 16.25,
+      "isbn": "978-1594204210",
+      "publisher": "Penguin Press HC"
+    },
+    ...
   ]
   ```
   
@@ -134,12 +134,12 @@ This servlet allows the customer to add a book (specified by its ID) to his or h
   
   ```
   {
-      "id": 8,
-      "title": "The Hit",
-      "author": "David Baldacci",
-      "price": 16.2,
-      "isbn": "978-1455521210",
-      "publisher": "Grand Central Publishing"
+    "id": 8,
+    "title": "The Hit",
+    "author": "David Baldacci",
+    "price": 16.2,
+    "isbn": "978-1455521210",
+    "publisher": "Grand Central Publishing"
   }
   ```
 
@@ -170,8 +170,8 @@ If ``details`` is set to ``true``, we also want to see the list of all books in 
   
   ```
   {
-      "numberOfBooks": 3,
-      "totalPrice": 39.20
+    "numberOfBooks": 3,
+    "totalPrice": 39.20
   }
   ```
 
@@ -179,26 +179,26 @@ If ``details`` is set to ``true``, we also want to see the list of all books in 
   
   ```
   {
-      "numberOfBooks": 3,
-      "totalPrice": 39.20,
-      "books": [
-        {
-          "id": 8,
-          "title": "The Hit",
-          "author": "David Baldacci",
-          "isbn": "978-1455521210",
-          "price": 16.20,
-          "quantity": 1
-        },
-        {
-          "id": 9,
-          "title": "The 5th Wave",
-          "author": "Rick Yancey",
-          "isbn": "978-0399162411",
-          "price": 11.50,
-          "quantity": 2
-        }
-      ]
+    "numberOfBooks": 3,
+    "totalPrice": 39.20,
+    "books": [
+      {
+        "id": 8,
+        "title": "The Hit",
+        "author": "David Baldacci",
+        "isbn": "978-1455521210",
+        "price": 16.20,
+        "quantity": 1
+      },
+      {
+        "id": 9,
+        "title": "The 5th Wave",
+        "author": "Rick Yancey",
+        "isbn": "978-0399162411",
+        "price": 11.50,
+        "quantity": 2
+      }
+    ]
   }
   ```
 
@@ -246,40 +246,40 @@ For your convenience, all these parameters do not have to be checked for validit
   
   ```
   {
-      "sessionId": "d778ef1c-dd9f-4e6c-9e21-7506135f7d8b",
-      "timestamp": "2013-06-01 15:12:11.733",
-      "customer": {
-        "firstname": "John",
-        "lastname": "Doe",
-        "email": "john@doe.com",
-        "street": "myStreet",
-        "zip": "myZip",
-        "city": "myCity",
-        "bankCode": "myBankCode",
-        "bankAccount": "myBankAccount"
-      },
-      "shoppingCart": {
-        "numberOfBooks": 3,
-        "totalPrice": 39.20,
-        "books": [
-          {
-            "id": 8,
-            "title": "The Hit",
-            "author": "David Baldacci",
-            "isbn": "978-1455521210",
-            "price": 16.20,
-            "quantity": 1
-          },
-          {
-            "id": 9,
-            "title": "The 5th Wave",
-            "author": "Rick Yancey",
-            "isbn": "978-0399162411",
-            "price": 11.50,
-            "quantity": 2
-          }
-        ]
-      }
+    "sessionId": "d778ef1c-dd9f-4e6c-9e21-7506135f7d8b",
+    "timestamp": "2013-06-01 15:12:11.733",
+    "customer": {
+      "firstname": "John",
+      "lastname": "Doe",
+      "email": "john@doe.com",
+      "street": "myStreet",
+      "zip": "myZip",
+      "city": "myCity",
+      "bankCode": "myBankCode",
+      "bankAccount": "myBankAccount"
+    },
+    "shoppingCart": {
+      "numberOfBooks": 3,
+      "totalPrice": 39.20,
+      "books": [
+        {
+        "id": 8,
+        "title": "The Hit",
+        "author": "David Baldacci",
+        "isbn": "978-1455521210",
+        "price": 16.20,
+        "quantity": 1
+        },
+        {
+        "id": 9,
+        "title": "The 5th Wave",
+        "author": "Rick Yancey",
+        "isbn": "978-0399162411",
+        "price": 11.50,
+        "quantity": 2
+        }
+      ]
+    }
   }
   ```
   
@@ -388,55 +388,55 @@ This is the servlet to retrieve the tracking data (collected by the tracking fil
   
   ```
   [
-      {
-        "timestamp": "2013-06-04 11:51:34.515",
-        "sessionId": "5406a403-705e-4c69-a81a-9409aeece9da",
-        "searchBooks": {
-          "keywords": [],
-          "numberOfResults": 12
-        }
-      },
-      {
-        "timestamp": "2013-06-04 11:52:30.41",
-        "sessionId": "5406a403-705e-4c69-a81a-9409aeece9da",
-        "searchBooks": {
-          "keywords": ["fault"],
-          "numberOfResults": 1
-        }
-      },
-      {
-        "timestamp": "2013-06-04 11:52:41.556",
-        "sessionId": "5406a403-705e-4c69-a81a-9409aeece9da",
-        "addToCart": {
-          "bookId": 3,
-          "price": 10.24
-        }
-      },
-      {
-        "timestamp": "2013-06-04 11:52:56.827",
-        "sessionId": "5406a403-705e-4c69-a81a-9409aeece9da",
-        "addToCart": {
-          "bookId": 4,
-          "price": 7.77
-        }
-      },
-      {
-        "timestamp": "2013-06-04 11:53:00.601",
-        "sessionId": "5406a403-705e-4c69-a81a-9409aeece9da",
-        "addToCart": {
-          "bookId": 4,
-          "price": 7.77
-        }
-      },
-      {
-        "timestamp": "2013-06-04 11:53:06.659",
-        "sessionId": "5406a403-705e-4c69-a81a-9409aeece9da",
-        "orderCart": {
-          "email": "john@doe.com",
-          "numberOfBooks": 3,
-          "totalPrice": 25.78
-        }
+    {
+      "timestamp": "2013-06-04 11:51:34.515",
+      "sessionId": "5406a403-705e-4c69-a81a-9409aeece9da",
+      "searchBooks": {
+        "keywords": [],
+        "numberOfResults": 12
       }
+    },
+    {
+      "timestamp": "2013-06-04 11:52:30.41",
+      "sessionId": "5406a403-705e-4c69-a81a-9409aeece9da",
+      "searchBooks": {
+        "keywords": ["fault"],
+        "numberOfResults": 1
+      }
+    },
+    {
+      "timestamp": "2013-06-04 11:52:41.556",
+      "sessionId": "5406a403-705e-4c69-a81a-9409aeece9da",
+      "addToCart": {
+        "bookId": 3,
+        "price": 10.24
+      }
+    },
+    {
+      "timestamp": "2013-06-04 11:52:56.827",
+      "sessionId": "5406a403-705e-4c69-a81a-9409aeece9da",
+      "addToCart": {
+        "bookId": 4,
+        "price": 7.77
+      }
+    },
+    {
+      "timestamp": "2013-06-04 11:53:00.601",
+      "sessionId": "5406a403-705e-4c69-a81a-9409aeece9da",
+      "addToCart": {
+        "bookId": 4,
+        "price": 7.77
+      }
+    },
+    {
+      "timestamp": "2013-06-04 11:53:06.659",
+      "sessionId": "5406a403-705e-4c69-a81a-9409aeece9da",
+      "orderCart": {
+        "email": "john@doe.com",
+        "numberOfBooks": 3,
+        "totalPrice": 25.78
+      }
+    }
   ]
   ```
   
@@ -501,140 +501,140 @@ This servlet returns a JSON object with a number of interesting statistical valu
 
   ```
   {
-      "sessionStats": {
-        "buyProb": 0.5,
-        "buyProbNonEmptyCart": 0.75,
-        "avgNumSearches": 1.8333333333333,
-        "avgCartPrice": 44.52
+    "sessionStats": {
+      "buyProb": 0.5,
+      "buyProbNonEmptyCart": 0.75,
+      "avgNumSearches": 1.8333333333333,
+      "avgCartPrice": 44.52
+    },
+    "searchStats": {
+      "avgNumResults": 4,
+      "avgNumKeywords": 1.0909090909091
+    },
+    "top5Books": [
+      {
+        "rank": 1,
+        "soldCopies": 3,
+        "bookId": 2,
+        "title": "Cooked: A Natural History of Transformation",
+        "author": "Michael Pollan"
       },
-      "searchStats": {
-        "avgNumResults": 4,
-        "avgNumKeywords": 1.0909090909091
+      {
+        "rank": 2,
+        "soldCopies": 2,
+        "bookId": 4,
+        "title": "Joyland",
+        "author": "Stephen King"
       },
-      "top5Books": [
-        {
-          "rank": 1,
-          "soldCopies": 3,
-          "bookId": 2,
-          "title": "Cooked: A Natural History of Transformation",
-          "author": "Michael Pollan"
-        },
-        {
-          "rank": 2,
-          "soldCopies": 2,
-          "bookId": 4,
-          "title": "Joyland",
-          "author": "Stephen King"
-        },
-        {
-          "rank": 3,
-          "soldCopies": 1,
-          "bookId": 3,
-          "title": "The Fault in Our Stars",
-          "author": "John Green"
-        },
-        {
-          "rank": 3,
-          "soldCopies": 1,
-          "bookId": 5,
-          "title": "The Juicing Bible",
-          "author": "Pat Crocker"
-        },
-        {
-          "rank": 3,
-          "soldCopies": 1,
-          "bookId": 6,
-          "title": "Silken Prey",
-          "author": "John Sandford"
-        },
-        {
-          "rank": 3,
-          "soldCopies": 1,
-          "bookId": 7,
-          "title": "12th of Never",
-          "author": "James Patterson"
-        },
-        {
-          "rank": 3,
-          "soldCopies": 1,
-          "bookId": 10,
-          "title": "Mom & Me & Mom",
-          "author": "Maya Angelou"
-        }
-      ],
-      "top5Keywords": [
-        {
-          "rank": 1,
-          "numSearches": 6,
-          "keyword": "of"
-        },
-        {
-          "rank": 2,
-          "numSearches": 2,
-          "keyword": "the"
-        },
-        {
-          "rank": 3,
-          "numSearches": 1,
-          "keyword": "a"
-        },
-        {
-          "rank": 3,
-          "numSearches": 1,
-          "keyword": "fault"
-        },
-        {
-          "rank": 3,
-          "numSearches": 1,
-          "keyword": "natural"
-        },
-        {
-          "rank": 3,
-          "numSearches": 1,
-          "keyword": "bla"
-        }
-      ],
-      "top5Carts": [
-        {
-          "rank": 1,
-          "timestamp": "2013-06-04 12:40:47.714",
-          "email": "testEmail",
-          "totalPrice": 92.13,
-          "numBooks": 6
-        },
-        {
-          "rank": 2,
-          "timestamp": "2013-06-04 13:25:29.134",
-          "email": "myEmail",
-          "totalPrice": 25.78,
-          "numBooks": 3
-        },
-        {
-          "rank": 3,
-          "timestamp": "2013-06-04 15:49:51.468",
-          "email": "testEmail",
-          "totalPrice": 16.25,
-          "numBooks": 1
-        }
-      ],
-      "top5Buyers": [
-        {
-          "rank": 1,
-          "turnover": 108.38,
-          "email": "testEmail",
-          "avgOrderPrice": 54.19,
-          "totalNumBooks": 7,
-          "avgNumBooks": 3.5
-        },
-        {
-          "rank": 2,
-          "turnover": 25.78,
-          "email": "myEmail",
-          "avgOrderPrice": 25.78,
-          "totalNumBooks": 3,
-          "avgNumBooks": 3
-        }
-      ]
+      {
+        "rank": 3,
+        "soldCopies": 1,
+        "bookId": 3,
+        "title": "The Fault in Our Stars",
+        "author": "John Green"
+      },
+      {
+        "rank": 3,
+        "soldCopies": 1,
+        "bookId": 5,
+        "title": "The Juicing Bible",
+        "author": "Pat Crocker"
+      },
+      {
+        "rank": 3,
+        "soldCopies": 1,
+        "bookId": 6,
+        "title": "Silken Prey",
+        "author": "John Sandford"
+      },
+      {
+        "rank": 3,
+        "soldCopies": 1,
+        "bookId": 7,
+        "title": "12th of Never",
+        "author": "James Patterson"
+      },
+      {
+        "rank": 3,
+        "soldCopies": 1,
+        "bookId": 10,
+        "title": "Mom & Me & Mom",
+        "author": "Maya Angelou"
+      }
+    ],
+    "top5Keywords": [
+      {
+        "rank": 1,
+        "numSearches": 6,
+        "keyword": "of"
+      },
+      {
+        "rank": 2,
+        "numSearches": 2,
+        "keyword": "the"
+      },
+      {
+        "rank": 3,
+        "numSearches": 1,
+        "keyword": "a"
+      },
+      {
+        "rank": 3,
+        "numSearches": 1,
+        "keyword": "fault"
+      },
+      {
+        "rank": 3,
+        "numSearches": 1,
+        "keyword": "natural"
+      },
+      {
+        "rank": 3,
+        "numSearches": 1,
+        "keyword": "bla"
+      }
+    ],
+    "top5Carts": [
+      {
+        "rank": 1,
+        "timestamp": "2013-06-04 12:40:47.714",
+        "email": "testEmail",
+        "totalPrice": 92.13,
+        "numBooks": 6
+      },
+      {
+        "rank": 2,
+        "timestamp": "2013-06-04 13:25:29.134",
+        "email": "myEmail",
+        "totalPrice": 25.78,
+        "numBooks": 3
+      },
+      {
+        "rank": 3,
+        "timestamp": "2013-06-04 15:49:51.468",
+        "email": "testEmail",
+        "totalPrice": 16.25,
+        "numBooks": 1
+      }
+    ],
+    "top5Buyers": [
+      {
+        "rank": 1,
+        "turnover": 108.38,
+        "email": "testEmail",
+        "avgOrderPrice": 54.19,
+        "totalNumBooks": 7,
+        "avgNumBooks": 3.5
+      },
+      {
+        "rank": 2,
+        "turnover": 25.78,
+        "email": "myEmail",
+        "avgOrderPrice": 25.78,
+        "totalNumBooks": 3,
+        "avgNumBooks": 3
+      }
+    ]
   }
   ```
   
