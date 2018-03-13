@@ -1,4 +1,4 @@
-[DB Project](Home.md) / [Worksheet 1 - *"SQL Programming and Object-Relational Schemas"*](WS1.md)
+[DB Project](Home) / [Worksheet 1 - *"SQL Programming and Object-Relational Schemas"*](WS1)
 # Worksheet 1 - *"SQL Programming and Object-Relational Schemas"*
 
 <a name="TOC"></a>
@@ -21,9 +21,9 @@
 <a name="scrips"></a>
 ## Scripts for Loading the Database [⤴](#TOC)
 
-The scripts for creating the ``email`` schema ([``schema.sql``](https://bitbucket.org/dbprak/dbprak/raw/master/ws/email/schema.sql)) and populating it with sample data ([``data.sql``](https://bitbucket.org/dbprak/dbprak/raw/master/ws/email/data.sql)) are available in the directory [``ws/email``](https://bitbucket.org/dbprak/dbprak/raw/master/ws/email/) of the repository. The script for deleting the schema ([``drop.sql``](https://bitbucket.org/dbprak/dbprak/raw/master/ws/email/drop.sql)) is also available there.
+The scripts for creating the ``email`` schema ([``schema.sql``](../raw/master/ws/email/schema.sql)) and populating it with sample data ([``data.sql``](../raw/master/ws/email/data.sql)) are available in the directory [``ws/email``](../tree/master/ws/email/) of the repository. The script for deleting the schema ([``drop.sql``](../raw/master/ws/email/drop.sql)) is also available there.
 
-If you have not yet cloned the repository, please check [Working with the git repository](Repository.md).
+If you have not yet cloned the repository, please check [Working with the git repository](Repository).
 
 If you are connected to Lara via SSH, you can use the following commands to create and populate the ``email`` database:
 
@@ -42,14 +42,14 @@ And by executing the above commands, the database objects (e. g. tables, views, 
 
 To solve exercise 3, you will need the following Java libraries (make sure you include them in the classpath when you develop/test your solution).
 
-The search program is available in the repository under [``ws/email``](https://bitbucket.org/dbprak/dbprak/raw/master/ws/email/):
+The search program is available in the repository under [``ws/email``](../tree/master/ws/email/):
 
-- [`dbprak.search.jar`](https://bitbucket.org/dbprak/dbprak/raw/master/ws/email/dbprak.search.jar)
+- [`dbprak.search.jar`](../raw/master/ws/email/dbprak.search.jar)
 
-The [JDBC](JDBC.md) drivers are also in the repository under [``libs``](https://bitbucket.org/dbprak/dbprak/raw/master/libs/):
+The [JDBC](JDBC) drivers are also in the repository under [``libs``](../tree/master/libs/):
 
-- [`db2jcc.jar`](https://bitbucket.org/dbprak/dbprak/raw/master/libs/db2jcc.jar)
-- [`db2jcc_license_cu.jar`](https://bitbucket.org/dbprak/dbprak/raw/master/libs/db2jcc_license_cu.jar)
+- [`db2jcc.jar`](../raw/master/libs/db2jcc.jar)
+- [`db2jcc_license_cu.jar`](../raw/master/libs/db2jcc_license_cu.jar)
 
 <a name="concepts"></a>
 ## Concepts and Documentation [⤴](#TOC)
@@ -74,14 +74,14 @@ The [JDBC](JDBC.md) drivers are also in the repository under [``libs``](https://
 <a name="troubleshooting"></a>
 ## Troubleshooting [⤴](#TOC)
 
-Before you proceed on looking for a solution for your problem, please check the wiki pages on [DB2](DB2.md) and [JDBC](JDBC.md).
+Before you proceed on looking for a solution for your problem, please check the wiki pages on [DB2](DB2) and [JDBC](JDBC).
 
 <a name="schemas"></a>
 ### Regarding Schemas [⤴](#TOC)
 
 Each object in the database belongs to a schema that works like a namespace. Sharing your database with your group partner can lead to problems. For more information, see the guide to using schemas in DB2.
 
-Each object in the database belongs to a schema that works like a namespace. Sharing your database with your group partner can lead to problems. For more information, see the guide on [Using Schemas in DB2](Schemas.md).
+Each object in the database belongs to a schema that works like a namespace. Sharing your database with your group partner can lead to problems. For more information, see the guide on [Using Schemas in DB2](Schemas).
 
 It is best **not to use schema references** for this worksheet! If you use an **explicit** schema declaration or another prefix as ``email`` (which we use internally in PRISE), your solution will raise an exception. Therefore, we recommend that each member of your group load the data independently and write queries without a schema prefix.
 
