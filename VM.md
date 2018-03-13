@@ -1,116 +1,143 @@
-# DB Project Virtual Machine  Image #
+[DB Project](Home) / [DB Project Virtual Machine Image](VM)
+# DB Project Virtual Machine Image
 
-In order to make your start into the practical course as easy as possible, we prepared a Virtual Machine Image with some useful software and connection scripts that allows you to start working with DB2 within a few minutes of preparation.
+To make it as easy as possible for you to get started with the practical course, we have prepared a virtual machine image with useful software and connection scripts that allows you to start working with DB2 within minutes of preparation.
 
-# Download and prepare VirtualBox #
+<a name="TOC"></a>
+## Table of Contents
 
-All you need to run the image, is Oracle's VirtualBox which is an open-source virtualization software. You can find their download page here:
+- [Download and prepare VirtualBox](#virtualbox)
+    * [Download the VirtualBox image](#download)
+    * [Import the image](#import)
+    * [Start the VM](#start)
+- [First steps in the VM](#firststeps)
+    * [Adjust the keyboard layout to your needs](#keyboardlayout)
+    * [Creating an SSH tunnel to Lara](#ssh)
+    * [Connect to your database in DBeaver](#dbeaver)
+    * [DB2 schemas and their pitfalls](#db2schemas)
+- [General Tips about VirtualBox](#tips)
+    * [Shared Clipboard](#sharedclipboard)
+    * [Shared Folders](#sharedfolders)
 
-https://www.virtualbox.org/wiki/Downloads
+<a name="virtualbox"></a>
+## Download and prepare VirtualBox [⤴](#TOC)
 
-It is available for all major platforms (Windows, Linux, Mac). The second download on this page (VirtualBox 4.3.10 Oracle VM VirtualBox Extension Pack) is not needed to run our image.
+All you need to run the image is Oracle's VirtualBox, an open source virtualization software. The download page can be found here:
 
-Installation instructions strongly depend on the platform you are using. For Windows, the downloaded installer will guide you through the setup procedure. Leave the default settings untouched unless you know what you are doing.
+[https://www.virtualbox.org/wiki/Downloads](https://www.virtualbox.org/wiki/Downloads)
 
-## Download the VirtualBox image ##
+It is available for all major platforms (Windows, Mac, Linux and Solaris). The second download on this page (VirtualBox Oracle VM VirtualBox Extension Pack) is not required to run our image.
+
+The installation instructions depend heavily on the platform you are using. Under Windows, the downloaded installer will guide you through the installation procedure. Leave the default settings untouched unless you know what you are doing.
+
+<a name="download"></a>
+### Download the VirtualBox image [⤴](#TOC)
 
 You can find our VM image at the following URL:
 
-http://lara.informatik.uni-kl.de/dbprak.ova
+[http://lara.informatik.uni-kl.de/dbprak.ova](http://lara.informatik.uni-kl.de/dbprak.ova)
 
-## Import the image ##
+<a name="import"></a>
+### Import the image [⤴](#TOC)
 
-Once you started VirtualBox, select "File" in the menu bar and click on "Import Appliance...". The opening dialog provides a button "Open appliance..." that lets you choose the VM image on your filesystem. Afterwards, click "Next". The following form shows the hardware settings we chose for our virtual image. If you can spare more resources than one CPU core and 1024 MB RAM, you can increase these values here. Otherwise, continue by clicking "Import".
+After you have started VirtualBox, select "File" from the menu bar and click "Import Appliance...". The opening dialog provides a "Choose a virtual applicance file to import..." icon that allows you to select the VM image on your file system. Then click on "Next". The following form shows the hardware settings we have chosen for our virtual image. If you have more resources than a CPU core and 1024 MB of RAM available, you can increase these values here. Otherwise, continue by clicking "Import".
 
 The procedure for importing the virtual disk image takes a while, just be patient.
 
-## Start the VM ##
+<a name="start"></a>
+### Start the VM [⤴](#TOC)
 
-After having imported the VM image, you should have an entry for it on the left side of the window. Select this VM and click on the large green arrow labeled "Start". A new window (representing the screen of your virtual computer) opens and the VM will be booted. The VM is configured in a way that it will not ask for a username and password during the startup procedure. For the case you need root privileges on your VM (e.g. to install new software or modify global files), the user credentials for the VM user are:
+After you have imported the VM image, you should have an entry for it on the left side of the window. Select this VM and click on the large green arrow marked "Start". A new window (representing the screen of your virtual computer) opens and the VM is booted. The VM is configured so that it does not ask for username and password during the startup procedure. If you require root privileges on your VM (for example, to install new software or change global files), the user credentials for the VM user are:
 
-* Username: <b>student</b>
-* Password: <b>password</b>
+* Username: **student**
+* Password: **password**
 
-# First steps in the VM #
+<a name="firststeps"></a>
+## First steps in the VM [⤴](#TOC)
 
-The following chapter is meant to guide you through your first steps towards connecting to your DB2 database in DBeaver, an Eclipse-based SQL editing tool. In general, your are free to use any database administration tool which is able to deal with DB2 connections (after all, most of these DB tools connect to the DB via JDBC/ODBC and are therefore comparable in terms of features). However, DBeaver provides decent SQL editing functionality (syntax highlighting and autocompletion to some extent, a wizard for SELECT statements, etc.) and is therefore adequate to solve the upcoming SQL tasks.
+The following chapter will guide you through the first steps of connecting to your DB2 database in DBeaver, an Eclipse-based SQL editing tool. Basically, you are free to use any database administration tool that is able to handle DB2 connections (after all, most of these DB tools connect to the DB via JDBC/ODBC and are therefore comparable in their features). However, DBeaver provides decent SQL editing functionality (syntax highlighting and autocompletion to some extent, a wizard for ``SELECT`` statements, etc.) and is therefore sufficient to solve the upcoming SQL tasks.
 
-Another database tool that was used by some students in past semesters was "RazorSQL", which is, however, not free to use and therefore not shipped by our VM.
+Another database tool used by some students in the past semesters was RazorSQL, but it is not freely available and therefore not shipped by our VM.
 
-## Adjust the keyboard layout to your needs ##
+<a name="keyboardlayout"></a>
+### Adjust the keyboard layout to your needs [⤴](#TOC)
 
-If you intend to work inside the virtual machine, you might want to change the default keyboard layout. Initially, the VM starts out with US layout (you could say for "compatibility"), but you can click on the "US" icon to switch to german-style keyboard. For any other layout, go to the settings by rightclicking the icon and selecting the corresponding entry from the popup menu. From there you can easily add or delete keyboard layouts to your liking.
+If you intend to work within the virtual machine, you should change the default keyboard layout. Initially, the VM starts with US layout (you could say for "compatibility"), but you can click on the "US" icon in the lower right corner of the desktop to switch to the German keyboard. For any other layout, go to the settings by right-clicking on the icon and selecting the corresponding entry from the pop-up menu. From there you can easily add or delete keyboard layouts to your liking.
 
-## Creating an SSH tunnel to Lara ##
+<a name="ssh"></a>
+### Creating an SSH tunnel to Lara [⤴](#TOC)
 
-But let's get down to business... well, not quite yet. When working with the VM (or with your own computer), you will not have direct access to your database on Lara, since only a few ports (like HTTP, SSH...) are open to the outside world. To circumvent this limitation, you will have to establish an SSH connection to the practical course server, including a so-called SSH tunnel to forward the local TCP port 55010 to the same port on Lara.
+But let's get down to business... well, not quite yet. When working with the VM (or your own computer), you do not have direct access to your database on Lara, since only a few ports (such as for HTTP, SSH...) are open to the outside world. To circumvent this restriction, you must establish an SSH connection to the practical course server, including a so-called SSH tunnel, to forward the local TCP port 55010 to the same port on Lara.
 
-Therefore, open the terminal (launcher is provided in the bottom panel), and type
+Therefore, open the terminal (the launcher (LXTerminal) is located in the lower right part of the desktop) and type...
 
 ```
  ssh USERNAME@lara
 ```
 
-while substituting USERNAME with your actual account name. Accept the server fingerprint if asked, and enter your (initial) password. You should now be connected to Lara via SSH.
+... while substituting USERNAME with your actual account name. Accept the server fingerprint when prompted and enter your (initial) password. You should now be connected to Lara via SSH.
 
-Change your Lara password by running "passwd" in your SSH terminal. Confirm with your old password and enter your new password twice. For your own safety, don't assign a password that you already use for other services (E-Mail, Online Shops, etc.). Note that your Lara password is not related to your PRISE password. However, it might be a good idea to keep these two passwords in sync.
+Change your Lara password by executing "passwd" in your SSH terminal. Confirm with your old password and enter your new password twice. For your own security, do not assign a password that you already use for other services (email, online shops, etc.). Note that your Lara password is not related to your PRISE password. However, it may be useful to keep these two passwords in sync.
 
-Close your SSH connection by hitting CTRL-D, and verify that your password has changed by running the above SSH command again. It should now accept your new password. If you don't want to enter your username all the time (although Bash stores your command history conveniently), you can open the following file:
+Close your SSH connection by pressing CTRL-D and verify that your password has changed by re-executing the above SSH command. It should now accept your new password. If you don't want to enter your user name all the time (although Bash saves your command history conveniently), you can open the following file...
 
 ```
  /home/student/.ssh/config
 ```
 
-and replace USERNAME with your actual name. Subsequently, connecting to Lara is as simple as typing:
+... and replace USERNAME with your actual name. Afterwards the connection to Lara is as easy as typing:
 
 ```
  ssh lara
 ```
 
-Keep the SSH connection open the whole time while you are working on the database, since it ensures that your database is available on localhost:55010.
+Keep the SSH connection open all the time while you are working on the database, as it ensures that your database is available on localhost:55010.
 
-## Connect to your database in DBeaver ##
+<a name="dbeaver"></a>
+### Connect to your database in DBeaver [⤴](#TOC)
 
-Start DBeaver (e.g. from the desktop launcher). It will greet you with a wizard to setup your first database connection. Choose <b>DB2 LUW</b> from the list of available drivers and proceed. Fill out the next form properly. Make sure to use <b>localhost</b> as host and <b>55010</b> as port. Your database is called <b>DBGRPxx</b> while xx must be replaced by your group number (e.g. DBGRP05, DBGRP11). Enter your user credentials accordingly (same as for the SSH connection).
+Start DBeaver (e. g. from the desktop launcher). It will welcome you with a wizard to set up your first database connection. Choose **DB2 LUW** from the list of available drivers and continue. Fill in the next form properly. Make sure to use **localhost** as host and **55010** as port. Your database is called **DBGRPxx**, while xx must be replaced by your group number (e. g. DBGRP05, DBGRP11). Enter your user credentials accordingly (same as for the SSH connection).
 
-Make certain everything works by clicking on "Test Connection ...". If the ping succeeds, simply skip over the remaing wizard by clicking on "Next" a few times until you can select "Finish".
+Make sure that everything works by clicking on "Test connection...". If the ping is successful, simply skip the rest of the wizard by clicking "Next" several times until you can select "Finish".
 
-Get acquainted with this application and with DB2, browse through your database, create tables, write queries etc.
-But keep in mind that you share this database with your group partner.
+Get acquainted with this application and DB2, browse through your database, create tables, write queries, etc. But keep in mind that you share this database with your group partner.
 
-## DB2 schemas and their pitfalls ##
+<a name="db2schemas"></a>
+### DB2 schemas and their pitfalls [⤴](#TOC)
 
 See [Using Schemas in DB2](Schemas)
 
 Good luck with the assignments, and have fun!
 
-# General Tips about VirtualBox #
+<a name="tips"></a>
+## General Tips about VirtualBox [⤴](#TOC)
 
-The VM image comes with the VirtualBox "Guest Additions" preinstalled which make working with the VM a little bit more convenient (like automatically adjust the guest resolution to match the window size). Some other of these features require a bit of fiddling though.
+The VirtualBox "Guest Additions" are pre-installed in the VM image, which makes working with the VM more comfortable (e. g. automatic adjustment of the guest resolution to the window size). Some other of these functions, however, require a bit of fiddling though.
 
-## Shared Clipboard ##
+<a name="sharedclipboard"></a>
+### Shared Clipboard [⤴](#TOC)
 
-The clipboard (a.k.a. copy & paste text) can be shared between your host and the virtual machine. To enable this, click on the "Devices" menu from your VirtualBox window, and select "Shared Clipboard" -> "Bidirectional". Unfortunately, afaik, you will not be able to transfer files this way. Which brings us to the "Shared Folder" feature.
+The clipboard (also known as copy&paste text) can be shared between your host and the virtual machine. To enable this, click on the "Devices" menu from your VirtualBox window and select "Shared Clipboard" -> "Bidirectional". Unfortunately, afaik, you will not be able to transfer files in this way. This brings us to the "Shared Folder" feature.
 
-## Shared Folders ##
+<a name="sharedfolders"></a>
+### Shared Folders [⤴](#TOC)
 
-Folders can also be shared between host and guest which allows for easy file transfers among both systems. First, go to "Devices" in the VirtualBox menu, select "Shared Folders Settings...", and click on the "add folder" icon on the right. Now you have to decide which folder from your host system should be accessible from the virtual machine. One option is to share your whole (host) user directory (e.g. `C:\Users\MYUSER`) or to create a dedicated folder for file transfers (e.g. `C:\Users\MYUSER\share`).
+Folders can also be shared between host and guest, allowing easy file transfer between the two systems. First, go to "Devices" in the VirtualBox menu, select "Shared Folders Settings..." and click the "Add new shared folder." icon on the right. Now you have to decide which folder of your host system should be accessed from the virtual machine. One option is to share your entire (host) user directory (e. g. ``C: \Users\MYUSER``) or create a dedicated folder for file transfers (e. g. ``C: \Users\MYUSER\share`).
 
-Accordingly, configure the "Folder Path" to refer to your shared (host) folder. The "Folder Name" can be chosen arbitrarily but over the course of this tutorial we simply call the shared folder "share". Check both the "Auto-mount" and "Make Permanent" option, and confirm.
+Accordingly , configure the "Folder Path" to refer to your shared (host) folder. The "Folder Name" can be chosen arbitrarily, but in the course of this tutorial we simply call the shared folder "share". Activate the two options "Auto-mount" and "Make Permanent" and confirm.
 
-Open the terminal (in the VM) and run
-
-```
- sudo adduser student vboxsf
-```
-
-and enter the pseudo-password "password" when asked for it. This command grants the VM user the privilege to fully access the shared folder later on.
-
-After you rebooted the VM, you should be able to see and access the shared folder under `/media/sf_share`. Evidently, here is where the name of the shared folder comes into play. In order to create a convenient link to this shared folder on your desktop, start up the terminal again and type
+Open the terminal (in the VM) and type...
 
 ```
- ln -s /media/sf_share ~/Desktop/share
+sudo adduser student vboxsf
+```
+
+..... and enter the pseudo password "password" when prompted. This command grants the VM user the privilege to fully access the shared folder later on.
+
+After rebooting the VM, you should be able to see and access the shared folder under ``/media/sf_share``. Evidently, this is where the name of the shared folder comes into play. To create a convenient link to this shared folder on your desktop, start the terminal again and type the following:
+
+```
+ln -s /media/sf_share ~/Desktop/share
 ```
 
 Hope that makes file transfers a whole lot easier for you in the long run.
-
