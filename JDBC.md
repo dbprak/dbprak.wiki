@@ -1,10 +1,18 @@
-# Introduction #
+[DB Project](Home) / [JDBC](JDBC)
+# JDBC
 
 This course requires that you are familiar with JDBC, which is taught in many lectures in our department. Check out [this tutorial](http://docs.oracle.com/javase/tutorial/jdbc) for an excellent introduction.
 
-# DB2 Driver #
+<a name="TOC"></a>
+## Table of Contents
 
-IBM provides various [JDBC driver](http://java.sun.com/javase/technologies/database) versions for DB2. The best choice for our practical course is the so-called [IBM DB2 Driver for JDBC and SQLJ](http://publib.boulder.ibm.com/infocenter/db2luw/v9/index.jsp?topic=%2Fcom.ibm.db2.udb.apdv.java.doc%2Fdoc%2Fcjvsjbas.htm), with the classes:
+- [DB2 Driver](#db2driver)
+- [Application Server Configuration](#applicationserver)
+
+<a name="db2driver"></a>
+## DB2 Driver [⤴](#TOC)
+
+IBM provides various [JDBC driver](http://www-01.ibm.com/support/docview.wss?uid=swg21363866) versions for DB2. The best choice for our practical course is the so-called [IBM DB2 Driver for JDBC and SQLJ](http://publib.boulder.ibm.com/infocenter/db2luw/v9/index.jsp?topic=%2Fcom.ibm.db2.udb.apdv.java.doc%2Fdoc%2Fcjvsjbas.htm), with the classes:
 
 ```
 com.ibm.db2.jcc.DB2Driver
@@ -17,21 +25,20 @@ This driver uses URLs of the form `jdbc:db2://server:port/database` and establis
 
 To use this driver, you need the following libraries in the [Classpath](http://java.sun.com/j2se/1.5.0/docs/tooldocs/#general) of your program: (IBM DB2 Driver for JDBC and SQLJ)
 
-```
-db2jcc.jar
-db2jcc_license_cu.jar
-```
+- [``db2jcc.jar``](../raw/master/libs/db2jcc.jar)
+- [``db2jcc_license_cu.jar``](../raw/master/libs/db2jcc_license_cu.jar)
 
-These are available in the repository in the `libs` folder.
+These are available in the repository in the [``libs``](../tree/master/libs/) folder.
 
-# Application Server Configuration #
+<a name="applicationserver"></a>
+## Application Server Configuration [⤴](#TOC)
 
-**UPDATE**: This section is only relevant for exercises that involve Servlet programming. The worksheet has been removed in 2015, but it may come back in the future. Therefore, we leave the information here for documentation.
-
-The recommended way of letting an application server instance access the JDBC driver, is copying (or symbolic linking) the two JARs into the directory `<DOMAIN>/lib/` in your domain directory `<DOMAIN>` for the application server). (You chose for yourself where this is located during the creation of the domain.) Note, that you may have to restart your application server. For your production servers, we have already installed the JDBC driver in this way. 
+The recommended way of letting an application server instance access the JDBC driver, is copying (or symbolic linking) the two JARs into the directory ``<DOMAIN>/lib/`` in your domain directory ``<DOMAIN>`` of the application server. (You chose for yourself where this is located during the creation of the domain.) Note, that you may have to restart your application server. For your production servers, we have already installed the JDBC driver in this way. 
 
 The JDBC connection for the application server is provided via JNDI. Therefore you have to create a new pool as follows:
-On the admin interface via : Application Server  >  Resources  >  JDBC  >  Connection Pools  
+
+On the admin interface via : "Application Server" -> "Resources" -> "JDBC" -> "Connection Pools"
+  
 create a new pool:
 
 ```
